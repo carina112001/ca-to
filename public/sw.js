@@ -1,5 +1,11 @@
 const CACHE_NAME = "todo-kalender-v1";
-const APP_SHELL = ["/", "/calendar", "/todos", "/manifest.json"];
+const BASE_PATH = "/ca-to";
+const APP_SHELL = [
+  `${BASE_PATH}/`,
+  `${BASE_PATH}/calendar`,
+  `${BASE_PATH}/todos`,
+  `${BASE_PATH}/manifest.json`,
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -32,6 +38,8 @@ self.addEventListener("fetch", (event) => {
         caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
         return response;
       })
-      .catch(() => caches.match(request).then((cached) => cached || caches.match("/")))
+      .catch(() =>
+        caches.match(request).then((cached) => cached || caches.match(`${BASE_PATH}/`))
+      )
   );
 });

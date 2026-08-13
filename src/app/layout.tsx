@@ -18,15 +18,15 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "CaTo",
   description: "To-Do-Liste mit Kalender-Integration",
-  manifest: "/manifest.json",
+  manifest: "/ca-to/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
     title: "CaTo",
   },
   icons: {
-    icon: "/icons/icon-512.png",
-    apple: "/icons/icon-192.png",
+    icon: "/ca-to/icons/icon-512.png",
+    apple: "/ca-to/icons/icon-192.png",
   },
 };
 
